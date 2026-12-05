@@ -37,6 +37,7 @@ from sonic_py_common.multi_asic import get_asic_id_from_name, get_asic_device_id
 from sonic_py_common import device_info
 from swsscommon.swsscommon import ConfigDBConnector, SonicDBConfig, ConfigDBPipeConnector
 from asic_sensors_config import get_asic_sensors_config
+from gearbox_sensors_config import get_gearbox_sensors_config
 
 PY3x = sys.version_info >= (3, 0)
 
@@ -489,14 +490,9 @@ def main():
 
         deep_update(data, hardware_data)
 
-        asic_sensors = {}
-        if is_multi_asic():
-            if asic_name is not None:
-                asic_sensors = get_asic_sensors_config()
-        else:
-            asic_sensors = get_asic_sensors_config()
-        if asic_sensors:
-            deep_update(data, asic_sensors) 
+        if not is_multi_asic() or asic_name is not None:
+            deep_update(data, get_asic_sensors_config())
+            deep_update(data, get_gearbox_sensors_config())
 
     paths = ['/', '/usr/share/sonic/templates']
     if args.template_dir:
