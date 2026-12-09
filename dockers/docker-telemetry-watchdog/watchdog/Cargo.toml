@@ -13,6 +13,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 redis = "0.23.3"
 url = "=2.4.1"
+combine = "=4.6.9" # 4.6.10 requires Rust 1.81; the builder uses Rust 1.79.
 
 [[bin]]
 name = "telemetry_watchdog"
