@@ -643,7 +643,7 @@ RUN eatmydata apt-get install -y \
 {%- if CONFIGURED_ARCH == "armhf" %}
     RUN update-ca-certificates --fresh
 {%- endif %}
-# makedumpfile 1.7.8 uses a signing subkey newer than the packaged Debian keyring.
+# makedumpfile 1.8.0 uses a signing subkey newer than the packaged Debian keyring.
 COPY keys/dannf.asc /tmp/dannf.asc
 RUN echo 'a0db93a2b7dfc99c919ed2eb82cedba6f0166c835422a495006be9013d527df7  /tmp/dannf.asc' | sha256sum -c - \
  && install -d -m 0700 /root/.gnupg \
