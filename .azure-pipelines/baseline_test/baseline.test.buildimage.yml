@@ -16,13 +16,13 @@ resources:
   - repository: sonic-mgmt
     type: github
     name: Azure/sonic-mgmt.msft
-    ref: 202608
+    ref: 202609
     endpoint: sonic-net
   - repository: buildimage
     type: github
     name: Azure/sonic-buildimage-msft
     endpoint: sonic-net
-    ref: 202608
+    ref: 202609
 
 parameters:
   - name: BUILD_REASON
