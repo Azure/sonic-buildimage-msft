@@ -273,11 +273,9 @@ for attempt in {0..2}; do
 
   # CPU enables common clk during pcie link training.
 
-  if [ "$IS_OPENNSL_INITIALLY_LOADED" -eq 0 ]; then
-    logger -t $LOG_TAG -p $LOG_PRIO "Inserting ASIC modules: $(lsmod | grep linux_ngbde)"
-    /etc/init.d/opennsl-modules start
-    logger -t $LOG_TAG -p $LOG_PRIO "Inserting ASIC modules done: $(lsmod | grep linux_ngbde)"
-  fi
+  logger -t $LOG_TAG -p $LOG_PRIO "Inserting ASIC modules: $(lsmod | grep linux_ngbde)"
+  /etc/init.d/opennsl-modules start
+  logger -t $LOG_TAG -p $LOG_PRIO "Inserting ASIC modules done: $(lsmod | grep linux_ngbde)"
 
   release_lock
   exit 0
