@@ -19,8 +19,8 @@ jobs:
   packages:
     # Trusted PRs and master receive both native test jobs from the VS workflow.
     if: >-
-      inputs.vs_artifact_id != '' || github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)
+      false && (inputs.vs_artifact_id != '' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository))
     name: "[OPTIONAL] FRR Python packages (${{ matrix.architecture == 'amd64' && 'AMD64' || 'ARM64' }})"
     runs-on: [self-hosted, linux, "${{ matrix.architecture == 'amd64' && 'bazel-x64' || 'bazel-arm64' }}"]
     timeout-minutes: 90

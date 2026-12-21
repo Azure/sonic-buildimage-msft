@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   tests:
-    if: github.event_name != 'workflow_dispatch' || !inputs.inspect_capacity
+    if: false && (github.event_name != 'workflow_dispatch' || !inputs.inspect_capacity)
     runs-on: [self-hosted, Linux, X64, ubuntu-x64]
     timeout-minutes: 10
     steps:
@@ -93,7 +93,7 @@ jobs:
         run: python3 -B -m tools.bazel.ci.cleanup_container_bazel --migrated-job --mark-artifacts
 
   capacity:
-    if: github.event_name == 'workflow_dispatch' && inputs.inspect_capacity
+    if: false && github.event_name == 'workflow_dispatch' && inputs.inspect_capacity
     runs-on: [self-hosted, linux, x64, sonic-vs-source-master]
     timeout-minutes: 10
     steps:

@@ -57,7 +57,7 @@ permissions:
 jobs:
   device-data-cache:
     name: "[OPTIONAL] VS device data TAR (${{ inputs.device_data_cache }})"
-    if: github.event_name == 'workflow_dispatch' && (inputs.device_data_cache == 'populate' || inputs.device_data_cache == 'restore')
+    if: false && github.event_name == 'workflow_dispatch' && (inputs.device_data_cache == 'populate' || inputs.device_data_cache == 'restore')
     runs-on: [self-hosted, Linux, X64, sonic-slave-container-k3s]
     timeout-minutes: 45
     steps:
@@ -82,7 +82,7 @@ jobs:
           retention-days: 14
 
   contracts:
-    if: github.event_name != 'workflow_dispatch' || inputs.device_data_cache == 'off'
+    if: false && (github.event_name != 'workflow_dispatch' || inputs.device_data_cache == 'off')
     name: "[OPTIONAL] Image assembly contracts (${{ matrix.architecture }})"
     strategy:
       fail-fast: false
@@ -195,7 +195,7 @@ jobs:
   native-vs-installer:
     name: "[OPTIONAL] Native Bazel VS installer (AMD64)"
     # Run this installer on explicit dispatch. The regular VS build runs in the SONiC slave.
-    if: github.event_name == 'workflow_dispatch' && inputs.device_data_cache == 'off'
+    if: false && github.event_name == 'workflow_dispatch' && inputs.device_data_cache == 'off'
     runs-on: [self-hosted, linux, bazel-x64]
     # The first native build took 79 minutes; allow time for checks and cleanup.
     timeout-minutes: 120

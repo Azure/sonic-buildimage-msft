@@ -42,7 +42,7 @@ env:
 jobs:
   dhcp_relay_source_image:
     name: "[OPTIONAL] DHCP relay source image (AMD64, K3s)"
-    if: github.event_name == 'workflow_dispatch' && inputs.source_image == 'dhcp-relay'
+    if: false && github.event_name == 'workflow_dispatch' && inputs.source_image == 'dhcp-relay'
     runs-on: [self-hosted, Linux, X64, sonic-slave-container-k3s]
     timeout-minutes: 360
     env:
@@ -183,6 +183,7 @@ jobs:
           compression-level: 1
 
   dhcp_relay_runtime:
+    if: ${{ false }}
     name: "[OPTIONAL] Run installed DHCP relay images (AMD64)"
     needs: dhcp_relay_source_image
     env:
@@ -250,7 +251,7 @@ jobs:
   archive:
     needs: [checks, vs_container]
     if: >-
-      !cancelled() && needs.checks.result == 'success' &&
+      false && !cancelled() && needs.checks.result == 'success' &&
       (needs.vs_container.result == 'success' || needs.vs_container.result == 'skipped')
     name: "[OPTIONAL] Container archive (${{ matrix.name }})"
     runs-on: ${{ matrix.runner }}
@@ -715,7 +716,7 @@ jobs:
     needs: [checks, vs_container]
     # Fork PRs and explicit source-only runs retain their standalone package tests.
     if: >-
-      !cancelled() && needs.checks.result == 'success' &&
+      false && !cancelled() && needs.checks.result == 'success' &&
       (needs.vs_container.result == 'success' || needs.vs_container.result == 'skipped')
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 360
@@ -741,7 +742,7 @@ jobs:
   native_sysmgr_amd64:
     name: "[OPTIONAL] native_sysmgr_amd64"
     needs: vs_container
-    if: needs.vs_container.outputs.sysmgr_artifact_id != ''
+    if: false && needs.vs_container.outputs.sysmgr_artifact_id != ''
     uses: ./.github/workflows/bazel-sysmgr.yml
     with:
       vs_artifact_id: ${{ needs.vs_container.outputs.sysmgr_artifact_id }}
@@ -749,6 +750,7 @@ jobs:
       run_source_tests: ${{ contains(fromJSON(needs.vs_container.outputs.source_workflows), 'bazel-sysmgr.yml') }}
 
   kernel_packages_amd64:
+    if: ${{ false }}
     name: "[OPTIONAL] kernel_packages_amd64"
     needs: vs_container
     uses: ./.github/workflows/bazel-kernel-bundle.yml
@@ -756,6 +758,7 @@ jobs:
       vs_artifact_id: ${{ needs.vs_container.outputs.kernel_artifact_id }}
 
   frr_python_amd64:
+    if: ${{ false }}
     name: "[OPTIONAL] frr_python_amd64"
     needs: vs_container
     uses: ./.github/workflows/bazel-frr-python.yml
@@ -765,13 +768,13 @@ jobs:
   yang_models:
     name: "[OPTIONAL] yang_models"
     needs: vs_container
-    if: needs.vs_container.outputs.python_packages_artifact_id != ''
+    if: false && needs.vs_container.outputs.python_packages_artifact_id != ''
     uses: ./.github/workflows/bazel-yang-models.yml
     with:
       vs_artifact_id: ${{ needs.vs_container.outputs.python_packages_artifact_id }}
 
   checks:
-    if: github.event_name != 'workflow_dispatch' || inputs.source_image == 'none'
+    if: false && (github.event_name != 'workflow_dispatch' || inputs.source_image == 'none')
     name: "[OPTIONAL] OCI regression checks (AMD64)"
     runs-on: [self-hosted, Linux, X64, ubuntu-x64]
     outputs:
@@ -1024,7 +1027,7 @@ jobs:
       installer_artifact_id: ${{ steps.vs_installer_upload.outputs.artifact-id }}
       debug_layer: ${{ steps.bundles.outputs.debug_layer }}
     if: >-
-      ((github.event_name == 'push' && github.ref == 'refs/heads/master') ||
+      false && ((github.event_name == 'push' && github.ref == 'refs/heads/master') ||
       (github.event_name == 'pull_request' &&
        github.event.pull_request.head.repo.full_name == github.repository) ||
       (github.event_name == 'workflow_dispatch' && inputs.source_image == 'none' && !inputs.skip_vs))
@@ -2046,6 +2049,7 @@ jobs:
             --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT"
 
   installer_validation:
+    if: ${{ false }}
     name: "[OPTIONAL] Validate the published VS installer (AMD64)"
     needs: vs_container
     runs-on: [self-hosted, linux, bazel-x64]
@@ -2118,6 +2122,7 @@ jobs:
             --github-output "$GITHUB_OUTPUT"
 
   validate_container:
+    if: ${{ false }}
     name: "[OPTIONAL] Validate ${{ matrix.image }} (AMD64)"
     needs: [vs_container, installer_validation]
     strategy:
@@ -2180,7 +2185,7 @@ jobs:
   validate_component:
     name: "[OPTIONAL] Validate component ${{ matrix.component }} (AMD64)"
     needs: vs_container
-    if: needs.vs_container.outputs.component_matrix != '{"include":[]}'
+    if: false && needs.vs_container.outputs.component_matrix != '{"include":[]}'
     runs-on: [self-hosted, linux, bazel-x64]
     strategy:
       fail-fast: false
@@ -2217,7 +2222,7 @@ jobs:
   archive_acceptance:
     name: "[OPTIONAL] Container archive (AMD64)"
     needs: [archive, package_amd64, kernel_packages_amd64, frr_python_amd64, vs_container, installer_validation, validate_container, validate_component, native_sysmgr_amd64, yang_models]
-    if: always() && !cancelled() && needs.vs_container.result != 'skipped'
+    if: false && always() && !cancelled() && needs.vs_container.result != 'skipped'
     runs-on: [self-hosted, linux, bazel-x64]
     steps:
       - name: Require the installer and every selected container

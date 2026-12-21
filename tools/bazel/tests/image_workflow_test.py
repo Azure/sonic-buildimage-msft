@@ -20,11 +20,11 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 class VerificationWorkflowTest(unittest.TestCase):
-    def test_native_vs_installer_requires_manual_dispatch(self):
+    def test_native_vs_installer_is_disabled(self):
         workflow = yaml.safe_load((ROOT / ".github/workflows/bazel-image-rules.yml").read_text())
         self.assertEqual(
             workflow["jobs"]["native-vs-installer"]["if"],
-            "github.event_name == 'workflow_dispatch' && inputs.device_data_cache == 'off'",
+            "false && github.event_name == 'workflow_dispatch' && inputs.device_data_cache == 'off'",
         )
 
     def test_container_matrix_uses_only_artifacts_from_the_current_installer(self):

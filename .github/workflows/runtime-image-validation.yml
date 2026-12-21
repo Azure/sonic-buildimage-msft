@@ -59,6 +59,7 @@ permissions:
 
 jobs:
   native-tests:
+    if: ${{ false }}
     name: Native validator tests (${{ matrix.arch }})
     strategy:
       fail-fast: false

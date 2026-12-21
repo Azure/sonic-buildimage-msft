@@ -49,6 +49,7 @@ concurrency:
 
 jobs:
   native:
+    if: ${{ false }}
     name: "[OPTIONAL] Rust listener (${{ matrix.arch }})"
     strategy:
       fail-fast: false

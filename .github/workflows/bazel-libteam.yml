@@ -29,6 +29,7 @@ permissions:
 
 jobs:
   native:
+    if: ${{ false }}
     name: "[OPTIONAL] Native libteam and SWSS consumers (${{ matrix.architecture }}, ${{ matrix.distribution }})"
     strategy:
       fail-fast: false

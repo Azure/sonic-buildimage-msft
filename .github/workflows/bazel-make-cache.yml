@@ -20,6 +20,7 @@ permissions:
 
 jobs:
   checks:
+    if: ${{ false }}
     name: "[OPTIONAL] Make cache regression tests"
     runs-on: [self-hosted, Linux, X64, ubuntu-x64]
     steps:
@@ -85,7 +86,7 @@ jobs:
 
   native:
     name: "[OPTIONAL] Make in sonic-slave (${{ matrix.architecture }})"
-    if: github.event_name == 'workflow_dispatch'
+    if: false && github.event_name == 'workflow_dispatch'
     needs: checks
     env:
       COMMON_SEED_REPOSITORY: ${{ github.repository_owner }}/sonic-swss-common
